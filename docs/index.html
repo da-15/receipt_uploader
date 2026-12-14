@@ -24,126 +24,383 @@
 
     <style type="text/css">
       :root {
-        --accent: #97abc3;
-        --accent-dark: #7d93ad;
-        --text: #333;
-        --text-sub: #888;
+        --accent: #5e7a99;
+        --accent-dark: #4c6682;
+        --accent-soft: #eef3f8;
+        --text: #24303c;
+        --text-sub: #6b7a8a;
         --bg: #f2f5f8;
-        --card-bg: #fff;
-        --border: #c9d4e0;
-        --radius: 10px;
+        --card-bg: #ffffff;
+        --border: #d5dfe9;
+        --radius: 12px;
+        --tip-bg: #fef9e7;
+        --tip-border: #f3e2a9;
+        --tip-text: #7a5c00;
+        --ok-bg: #eef7f0;
+        --ok-border: #b8dfc2;
+        --ok-text: #266937;
+        --err-bg: #fdf2f2;
+        --err-border: #f5c2c2;
+        --err-text: #b91c1c;
         --font:
           -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans",
           "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "游ゴシック Medium",
           Meiryo, sans-serif;
       }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
       html {
-        font-size: 62.5%;
+        font-size: 16px;
       }
       body {
-        font-size: 2rem;
-        margin: 0px;
-        text-align: center;
+        margin: 0;
         color: var(--text);
         background-color: var(--bg);
         font-family: var(--font);
+        font-size: 15px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
       }
       a {
         color: var(--accent);
       }
-      header {
-        padding-top: 16px;
-        font-size: 1.3rem;
-        color: var(--text-sub);
+      [hidden] {
+        display: none !important;
       }
-      @media (max-width: 670px) {
-        /* スマホ */
-        main {
-          margin: 0 auto;
-          width: 100%;
-        }
-        .cp_contents {
-          margin: 12px;
-        }
-        .cp_button,
-        .cp_file {
-          /* 入力フィールドと同じ横幅に揃える */
-          width: 100%;
-        }
+
+      /* アプリシェル */
+      .app-shell {
+        min-height: 100dvh;
+        max-width: 520px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--bg);
       }
       @media (min-width: 671px) {
-        /* タブレット・パソコン */
-        main {
-          margin: 0 auto;
-          width: 671px;
+        body {
+          padding: 20px 0;
         }
-        .cp_contents {
-          margin: 20px;
-        }
-        .cp_button,
-        .cp_file {
-          width: 380px;
+        .app-shell {
+          min-height: auto;
+          border-radius: 20px;
+          box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+          overflow: hidden;
+          border: 1px solid var(--border);
         }
       }
-      .cp_contents {
+
+      /* ヘッダー */
+      .app-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
         background-color: var(--card-bg);
-        border-radius: 16px;
-        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-        padding: 20px;
+        border-bottom: 1px solid var(--border);
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
       }
-      /* フィールド間の縦の間隔はここで一括管理する */
+      .app-title {
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .link-btn {
+        background: none;
+        border: none;
+        padding: 4px 6px;
+        font-size: 13px;
+        font-family: var(--font);
+        color: var(--accent);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .link-btn:hover {
+        text-decoration: underline;
+      }
+      .pass-wrap {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 13px;
+        color: var(--text-sub);
+      }
+      .cp_pass {
+        width: 100px;
+        padding: 5px 9px;
+        color: var(--text);
+        background-color: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 16px;
+        font-family: var(--font);
+        outline: none;
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      .cp_pass:focus {
+        border-color: var(--accent);
+        background-color: #fff;
+        box-shadow: 0 0 0 3px rgba(94, 122, 153, 0.18);
+      }
+
+      /* 請求書の取得先ドロワー */
+      .cp_bills {
+        background-color: var(--accent-soft);
+        border-bottom: 1px solid var(--border);
+        padding: 10px 16px;
+        font-size: 13px;
+        color: var(--text-sub);
+        text-align: left;
+      }
+      .cp_bills-title {
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .cp_bills ul {
+        margin: 0;
+        padding-left: 1.3em;
+        line-height: 1.7;
+      }
+
+      /* メインフォーム */
+      main {
+        flex: 1;
+        padding: 14px;
+      }
       form {
         display: flex;
         flex-direction: column;
         gap: 12px;
       }
-      .cp_error {
-        color: #f00;
-        font-weight: bold;
+
+      /* カード */
+      .card {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
       }
-      .result-table {
-        min-height: 130px;
-        width: 100%;
-        border: 1px solid var(--accent);
-        border-radius: var(--radius);
-        margin: 0;
-        padding: 1.2rem 1.3rem;
-        font-size: 1.8rem;
-        box-sizing: border-box;
-        text-align: center;
-        line-height: 1.5;
-        background-color: #eef2f7;
-        color: var(--text-sub);
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
       }
-      /* 処理中スピナー */
-      .spinner {
-        margin: 12px auto 4px auto;
-        width: 36px;
-        height: 36px;
-        border: 4px solid #dde5ee;
-        border-top-color: var(--accent);
+      .card-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .step-badge {
+        width: 22px;
+        height: 22px;
         border-radius: 50%;
-        animation: spin 0.8s linear infinite;
+        background-color: var(--accent);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
       }
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
-        }
+      .card-title {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
       }
 
-      /* インプット */
+      /* ファイル選択ボタン（1ボタン） */
+      .cp_fileinput {
+        display: none;
+      }
+      .cp_file {
+        display: block;
+        width: 100%;
+        padding: 13px 16px;
+        text-align: center;
+        color: #fff;
+        background-color: var(--accent);
+        border-radius: var(--radius);
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background-color 0.15s,
+          transform 0.1s;
+      }
+      .cp_file:hover {
+        background-color: var(--accent-dark);
+      }
+      .cp_file:active {
+        background-color: var(--accent-dark);
+        transform: scale(0.99);
+      }
+      .cp_file.is-disabled {
+        background-color: #9aa5b1;
+        cursor: default;
+        pointer-events: none;
+      }
+
+      /* 選択済みサムネイル行 */
+      .file-preview-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 10px;
+        background-color: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+      }
+      .thumb-btn {
+        width: 48px;
+        height: 56px;
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background-color: #fff;
+        overflow: hidden;
+        flex-shrink: 0;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #imageDisplay {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      #imageDisplay.is-pdf {
+        width: 36px;
+        height: 36px;
+        object-fit: contain;
+      }
+      .file-meta {
+        flex: 1;
+        min-width: 0;
+        text-align: left;
+      }
+      .file-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .file-sub {
+        font-size: 12px;
+        color: var(--text-sub);
+        margin-top: 2px;
+      }
+      .icon-close-btn {
+        width: 30px;
+        height: 30px;
+        border: none;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--text-sub);
+        font-size: 16px;
+        line-height: 1;
+        cursor: pointer;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .icon-close-btn:hover {
+        background-color: rgba(0, 0, 0, 0.06);
+        color: var(--text);
+      }
+
+      /* OCRステータスバー */
+      .ocr_banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        font-size: 13px;
+        background-color: var(--accent-soft);
+        color: var(--accent);
+      }
+      .ocr_banner.done {
+        background-color: var(--ok-bg);
+        color: var(--ok-text);
+      }
+      .ocr_banner.failed {
+        background-color: var(--err-bg);
+        color: var(--err-text);
+      }
+      .ocr_status {
+        margin: 0;
+        text-align: left;
+        flex: 1;
+        min-width: 0;
+      }
+      .reocr-btn {
+        background: none;
+        border: none;
+        padding: 2px 4px;
+        font-size: 12px;
+        font-weight: 600;
+        font-family: var(--font);
+        color: var(--accent);
+        text-decoration: underline;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      /* フォーム入力 */
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        text-align: left;
+      }
+      .field-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-sub);
+      }
+      .field-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
       .cp_input {
         margin: 0;
-        box-sizing: border-box;
         width: 100%;
-        height: 6rem;
-        padding: 0 1.3rem;
-        letter-spacing: 1px;
+        height: 46px;
+        padding: 0 12px;
         color: var(--text);
         background-color: #fff;
         border: 1px solid var(--border);
-        border-radius: var(--radius);
-        font-size: 2rem;
+        border-radius: 10px;
+        font-size: 16px;
         font-family: var(--font);
         outline: none;
         transition:
@@ -154,11 +411,28 @@
       }
       .cp_input:focus {
         border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(151, 171, 195, 0.25);
+        box-shadow: 0 0 0 3px rgba(94, 122, 153, 0.18);
       }
       .cp_input:read-only {
-        background-color: #ececec;
+        background-color: #f3f5f7;
       }
+      /* 金額の¥プレフィックス */
+      .price-wrap {
+        position: relative;
+      }
+      .price-prefix {
+        position: absolute;
+        left: 11px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 15px;
+        color: var(--text-sub);
+        pointer-events: none;
+      }
+      .price-wrap .cp_input {
+        padding-left: 26px;
+      }
+
       /* 日付は左寄せで表示する */
       input[type="date"].cp_input {
         text-align: left;
@@ -187,50 +461,132 @@
         #date.is-empty + .cp_date_placeholder {
           display: block;
           position: absolute;
-          left: calc(1.3rem + 1px);
+          left: 13px;
           top: 50%;
           transform: translateY(-50%);
           color: #9b9b9b;
-          font-size: 2rem;
-          letter-spacing: 1px;
+          font-size: 16px;
           pointer-events: none;
         }
       }
-      .cp_pass {
-        box-sizing: border-box;
-        padding: 0.5rem 1rem;
-        width: 120px;
-        color: var(--text);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        font-size: 1.8rem;
-        outline: none;
-        transition:
-          border-color 0.15s,
-          box-shadow 0.15s;
+
+      /* 用途ボタン（会議費・交際費・雑費・旅費：アイコンなし） */
+      .cp_cats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
       }
-      .cp_pass:focus {
+      .cp_cat {
+        min-width: 0;
+        height: 36px;
+        padding: 0 4px;
+        white-space: nowrap;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background-color: #fff;
+        color: var(--text-sub);
+        font-size: 13px;
+        font-weight: 500;
+        font-family: var(--font);
+        cursor: pointer;
+        transition:
+          background-color 0.15s,
+          border-color 0.15s,
+          color 0.15s;
+      }
+      .cp_cat.is-active {
+        background-color: var(--accent);
         border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(151, 171, 195, 0.25);
+        color: #fff;
+        font-weight: 600;
+      }
+      .cp_cat:disabled {
+        opacity: 0.5;
+        cursor: default;
       }
 
-      /* ボタン */
-      .cp_fileinput {
-        display: none;
+      /* 結果・ヒント表示エリア（常時表示） */
+      .result-table {
+        min-height: 92px;
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px;
+        font-size: 14px;
+        text-align: center;
+        line-height: 1.5;
+        background-color: var(--card-bg);
+        color: var(--text-sub);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
       }
-      .cp_button,
-      .cp_file {
-        display: inline-block;
-        align-self: center;
+      .result-table.is-empty::before {
+        content: "ヒントやアップロード結果がここに表示されます";
+        font-size: 13px;
+        color: #9aa5b1;
+      }
+      .result-table.is-tip {
+        background-color: var(--tip-bg);
+        border-color: var(--tip-border);
+        color: var(--tip-text);
+      }
+      .result-table.is-done {
+        background-color: var(--ok-bg);
+        border-color: var(--ok-border);
+        color: var(--ok-text);
+      }
+      .result-table.is-error {
+        background-color: var(--err-bg);
+        border-color: var(--err-border);
+        color: var(--err-text);
+      }
+      .result-table img {
+        max-width: 120px;
+        margin-top: 8px;
+      }
+      .cp_error {
+        color: var(--err-text);
+        font-weight: 700;
+      }
+
+      /* 処理中スピナー */
+      .spinner {
+        margin: 8px auto 0;
+        width: 28px;
+        height: 28px;
+        border: 3px solid #dde5ee;
+        border-top-color: var(--accent);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* 下部固定アクションバー */
+      .app-footer {
+        position: sticky;
+        bottom: 0;
+        background-color: var(--card-bg);
+        border-top: 1px solid var(--border);
+        padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+      }
+      .cp_button {
+        display: block;
+        width: 100%;
         -webkit-appearance: none;
         appearance: none;
-        margin: 0;
         color: #fff;
         background-color: var(--accent);
         border-radius: var(--radius);
-        border: 0px;
-        padding: 1.5rem 0rem;
-        font-size: 2rem;
+        border: 0;
+        padding: 14px 16px;
+        font-size: 16px;
+        font-weight: 700;
         font-family: var(--font);
         outline: none;
         cursor: pointer;
@@ -238,89 +594,35 @@
           background-color 0.15s,
           transform 0.1s;
       }
-      .cp_button:hover,
-      .cp_file:hover {
+      .cp_button:hover {
         background-color: var(--accent-dark);
       }
       .cp_button:disabled {
-        background-color: #7d7d7d;
+        background-color: #9aa5b1;
         cursor: default;
       }
-      .cp_button:active,
-      .cp_file:active {
+      .cp_button:active {
         background-color: var(--accent-dark);
-        transform: scale(0.98);
-        outline: none;
+        transform: scale(0.99);
       }
 
-      /* OCRステータス */
-      .ocr_status {
-        font-size: 1.3rem;
-        color: #666;
-        margin: 0;
-        min-height: 1.8em;
-        text-align: left;
-      }
-      .ocr_status.processing {
-        color: var(--accent);
-      }
-      .ocr_status.done {
-        color: #4a9a4a;
-      }
-      .ocr_status.failed {
-        color: #aaa;
-      }
-      #imageDisplay.is-pdf {
-        width: 150px;
-      }
-
-      /* 用途ボタン（会議費・交際費・雑費・旅費） */
-      .cp_cats {
+      /* 画像拡大モーダル */
+      .preview-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background-color: rgba(15, 23, 32, 0.82);
         display: flex;
-        gap: 6px;
-        margin: 6px 0 2px;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
       }
-      .cp_cats[hidden] {
-        display: none;
-      }
-      .cp_cat {
-        flex: 1;
-        min-width: 0;
-        height: 3.8rem;
-        padding: 0 4px;
-        white-space: nowrap;
-        border: 1px solid var(--border);
-        border-radius: 999px;
+      .preview-modal img {
+        max-width: 100%;
+        max-height: 85dvh;
+        border-radius: 12px;
         background-color: #fff;
-        color: var(--text-sub);
-        font-size: 1.5rem;
-        font-family: var(--font);
-        cursor: pointer;
-      }
-      .cp_cat.is-active {
-        background-color: var(--accent);
-        border-color: var(--accent);
-        color: #fff;
-      }
-      .cp_cat:disabled {
-        opacity: 0.5;
-        cursor: default;
-      }
-
-      /* 請求書の取得先（折りたたみ） */
-      .cp_bills {
-        text-align: left;
-        font-size: 1.4rem;
-        color: var(--text-sub);
-        margin: 0 0 8px;
-      }
-      .cp_bills summary {
-        cursor: pointer;
-      }
-      .cp_bills ul {
-        margin: 6px 0 0;
-        padding-left: 1.6em;
-        line-height: 1.6;
+        object-fit: contain;
       }
     </style>
     <script type="text/javascript">
@@ -347,9 +649,44 @@
       };
       let ocrXhr = null;
       let ocrTimer = null;
+      let lastOcrData = null;
+      let lastOcrType = null;
 
       function $id(id) {
         return document.getElementById(id);
+      }
+
+      //ファイルサイズを読みやすい表記にする
+      function formatBytes(bytes) {
+        if (!bytes) return "";
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " KB";
+        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      }
+
+      //OCRステータスバナーの表示を切り替える
+      function setOcrStatus(state, text, showReocr) {
+        const banner = $id("ocr_banner");
+        const status = $id("ocr_status");
+        const reocrBtn = $id("reocr_btn");
+        if (!text) {
+          banner.hidden = true;
+          banner.className = "ocr_banner";
+          status.textContent = "";
+          reocrBtn.hidden = true;
+          return;
+        }
+        banner.hidden = false;
+        banner.className = "ocr_banner" + (state ? " " + state : "");
+        status.textContent = text;
+        reocrBtn.hidden = !showReocr;
+      }
+
+      //選択済みファイル表示と未選択ボタンを切り替える
+      function setFileSelectedUI(selected) {
+        $id("file_pick_label").hidden = selected;
+        $id("file_preview_row").hidden = !selected;
+        $id("clear_btn").hidden = !selected;
       }
 
       //日付フィールドの空状態クラスを更新する（iOS向けプレースホルダー表示用）
@@ -390,6 +727,36 @@
         //支払先欄が変わったら、用途ボタンの表示とTIPSを更新する
         $id("memo").addEventListener("input", updateMemoUI);
 
+        //請求書の取得先ドロワーの開閉
+        $id("bills_toggle_btn").addEventListener("click", function () {
+          const drawer = $id("bills_drawer");
+          drawer.hidden = !drawer.hidden;
+        });
+
+        //クリア・画像削除ボタン
+        $id("clear_btn").addEventListener("click", initForm);
+        $id("remove_file_btn").addEventListener("click", initForm);
+
+        //再読み取りボタン
+        $id("reocr_btn").addEventListener("click", function () {
+          if (lastOcrData) {
+            sendOCR(lastOcrData, lastOcrType);
+          } else {
+            sendOCR();
+          }
+        });
+
+        //サムネイルクリックで画像を拡大表示（PDFは除く）
+        $id("thumb_btn").addEventListener("click", function () {
+          const img = $id("imageDisplay");
+          if (img.classList.contains("is-pdf") || !$id("fileuri").value) return;
+          $id("preview_modal_img").src = img.src;
+          $id("preview_modal").hidden = false;
+        });
+        $id("preview_modal").addEventListener("click", function () {
+          this.hidden = true;
+        });
+
         // 画像選択時にアップロード用情報をセットし、リサイズ処理を行う
         $id("fileinput").addEventListener("change", function () {
           let file = this.files[0];
@@ -399,23 +766,31 @@
           // サーバー側で受け付けない形式は選択時点で弾く（iPhoneのHEIC等）
           const allowed = ["image/jpeg", "image/png", "application/pdf"];
           if (!allowed.includes(file.type)) {
-            const status = $id("ocr_status");
-            status.className = "ocr_status failed";
-            status.textContent =
-              "非対応のファイル形式です（" + (file.type || "不明") + "）";
+            setOcrStatus(
+              "failed",
+              "非対応のファイル形式です（" + (file.type || "不明") + "）",
+              false,
+            );
             this.value = "";
             return;
           }
           let fr = new FileReader();
           fr.onload = function (e) {
             // アップロード用情報をセット
-            $id("filename").value = file.name;
+            $id("filename").textContent = file.name;
+            $id("filemeta").textContent =
+              (file.type === "application/pdf" ? "PDF" : file.type.replace("image/", "").toUpperCase()) +
+              " · " +
+              formatBytes(file.size);
             $id("filetype").value = file.type;
+            setFileSelectedUI(true);
             //前回PDFを選んでいた場合のプレビュー幅を戻す
             $id("imageDisplay").classList.remove("is-pdf");
 
             if (file.type !== "image/jpeg" && file.type !== "image/png") {
               //リサイズしない
+              lastOcrData = null;
+              lastOcrType = null;
               $id("fileuri").value = e.target.result.replace(/^.*,/, "");
               sendOCR();
               if (file.type === "application/pdf") {
@@ -454,7 +829,9 @@
                 $id("fileuri").value = resized_image_data.replace(/^.*,/, "");
 
                 // OCRには保存用よりひと回り小さい画像を送り、送信時間を短くする
-                sendOCR(makeOCRImage(canvas), "image/jpeg");
+                lastOcrData = makeOCRImage(canvas);
+                lastOcrType = "image/jpeg";
+                sendOCR(lastOcrData, lastOcrType);
 
                 //選択した画像（リサイズ後）を表示する
                 $id("imageDisplay").src = resized_image_data;
@@ -489,6 +866,16 @@
       function setResult(html) {
         const el = $id("result_table");
         el.innerHTML = html;
+        el.classList.remove("is-empty", "is-tip", "is-done", "is-error");
+        if (!html) {
+          el.classList.add("is-empty");
+        } else if (el.textContent.startsWith("💡")) {
+          el.classList.add("is-tip");
+        } else if (html.includes("cp_error")) {
+          el.classList.add("is-error");
+        } else if (html.includes("完了しました")) {
+          el.classList.add("is-done");
+        }
         // iOS SafariはinnerHTML差し替え後に再描画をサボり、複数行の
         // 古い表示（2行目以降）が残ることがあるため、強制的に再描画させる
         el.style.display = "none";
@@ -678,6 +1065,8 @@
       //入力フォームを初期化
       function initForm() {
         cancelOCR();
+        lastOcrData = null;
+        lastOcrType = null;
         $id("date").value = "";
         updateDateEmptyState();
         $id("memo").value = "";
@@ -685,11 +1074,12 @@
         setResult(MSG.DEFAULT);
         $id("price").value = "";
         $id("fileuri").value = "";
-        $id("filename").value = "";
+        $id("filename").textContent = "";
+        $id("filemeta").textContent = "";
         $id("filetype").value = "";
         $id("fileinput").value = "";
-        $id("ocr_status").className = "ocr_status";
-        $id("ocr_status").textContent = "";
+        setFileSelectedUI(false);
+        setOcrStatus("", "", false);
         $id("imageDisplay").classList.remove("is-pdf");
         $id("imageDisplay").src = "assets/blank.png";
       }
@@ -740,20 +1130,18 @@
         const password = document.querySelector('input[name="password"]').value;
         const fileuri = fileuriOverride || $id("fileuri").value;
         const filetype = filetypeOverride || $id("filetype").value;
-        const status = $id("ocr_status");
         if (!password) {
-          status.className = "ocr_status failed";
-          status.textContent = "OCRにはパスワードが必要です";
+          setOcrStatus("failed", "OCRにはパスワードが必要です", true);
           return;
         }
         if (!fileuri) return;
 
         const ocrStart = Date.now();
+        setOcrStatus("processing", "OCR処理中... 0%", false);
         ocrTimer = setInterval(() => {
           const sec = (Date.now() - ocrStart) / 1000;
           const pct = Math.min(90, Math.round(90 * (1 - Math.exp(-sec / 2))));
-          status.className = "ocr_status processing";
-          status.textContent = "OCR処理中... " + pct + "%";
+          setOcrStatus("processing", "OCR処理中... " + pct + "%", false);
         }, 300);
 
         const formData = new FormData();
@@ -808,25 +1196,21 @@
               } else {
                 msg = "OCR完了（読み取り不可）";
               }
-              status.className = "ocr_status done";
-              status.textContent = msg;
+              setOcrStatus("done", msg, true);
             } else {
               console.error("OCR error:", res.result);
-              status.className = "ocr_status failed";
-              status.textContent = "OCR失敗: " + res.result;
+              setOcrStatus("failed", "OCR失敗: " + res.result, true);
             }
           } catch (e) {
             console.error("OCR parse error:", e, xhr.responseText);
-            status.className = "ocr_status failed";
-            status.textContent = "OCR応答エラー";
+            setOcrStatus("failed", "OCR応答エラー", true);
           }
         };
         xhr.onerror = () => {
           clearInterval(ocrTimer);
           ocrTimer = null;
           ocrXhr = null;
-          status.className = "ocr_status failed";
-          status.textContent = "OCR通信エラー";
+          setOcrStatus("failed", "OCR通信エラー", true);
         };
         xhr.send(formData);
       }
@@ -841,94 +1225,189 @@
           btn.disabled = lock;
         });
         $id("fileinput").disabled = lock;
+        $id("file_pick_label").classList.toggle("is-disabled", lock);
+        $id("clear_btn").disabled = lock;
+        $id("remove_file_btn").disabled = lock;
+        $id("reocr_btn").disabled = lock;
         $id("upload_button").disabled = lock;
       }
     </script>
   </head>
   <body>
-    <header>
-      <img src="./assets/icon.png" width="32px" /><br />
-      <b>レシートアップローダ OCR</b>
-    </header>
-    <main class="cat_top">
-      <div class="cp_contents">
-        <form method="post" onsubmit="return sendFile();">
-          <table width="100%">
-            <td align="right">
-              <small>pass:</small>
-              <input type="password" name="password" class="cp_pass" />
-            </td>
-          </table>
-
-          <details class="cp_bills">
-            <summary>請求書の取得先</summary>
-            <ul id="bill_links"></ul>
-          </details>
-          <input
-            type="file"
-            id="fileinput"
-            class="cp_fileinput"
-            accept="image/jpeg,image/png,application/pdf"
-          />
-          <label for="fileinput" class="cp_file">ファイル選択/撮影</label>
-          <input
-            type="text"
-            id="filename"
-            class="cp_input"
-            placeholder="jpg/pdf"
-            readonly
-          />
-          <div id="ocr_status" class="ocr_status"></div>
-          <input
-            type="text"
-            name="memo"
-            id="memo"
-            placeholder="支払先の備考"
-            class="cp_input"
-          />
-          <div id="cats" class="cp_cats">
-            <button type="button" class="cp_cat" data-cat="会議費">会議費</button>
-            <button type="button" class="cp_cat" data-cat="交際費">交際費</button>
-            <button type="button" class="cp_cat" data-cat="雑費">雑費</button>
-            <button type="button" class="cp_cat" data-cat="旅費">旅費</button>
-          </div>
-          <label class="cp_date_wrap">
+    <div class="app-shell">
+      <header class="app-header">
+        <h1 class="app-title">レシート登録</h1>
+        <div class="header-actions">
+          <button type="button" id="bills_toggle_btn" class="link-btn">
+            請求書
+          </button>
+          <label class="pass-wrap">
+            <span>pass:</span>
             <input
-              type="date"
-              name="date"
-              id="date"
-              class="cp_input is-empty"
-              autocomplete="off"
+              type="password"
+              name="password"
+              form="receipt_form"
+              class="cp_pass"
             />
-            <span class="cp_date_placeholder">年/月/日</span>
           </label>
-          <input
-            type="number"
-            name="price"
-            id="price"
-            class="cp_input"
-            min="1"
-            max="99999"
-            placeholder="価格（税込）"
-          />
-          <div id="result_table" class="result-table"></div>
-          <input
-            type="submit"
-            value="アップロードする"
-            id="upload_button"
-            class="cp_button"
-          />
-          <a href="JavaScript:initForm();"><small>クリアする</small></a>
+        </div>
+      </header>
+
+      <div id="bills_drawer" class="cp_bills" hidden>
+        <div class="cp_bills-title">請求書の取得先</div>
+        <ul id="bill_links"></ul>
+      </div>
+
+      <main>
+        <form id="receipt_form" method="post" onsubmit="return sendFile();">
+          <!-- ① レシート画像 -->
+          <section class="card">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="step-badge">1</span>
+                <h2 class="card-title">レシート画像</h2>
+              </div>
+              <button
+                type="button"
+                id="clear_btn"
+                class="link-btn"
+                hidden
+              >
+                クリア
+              </button>
+            </div>
+
+            <input
+              type="file"
+              id="fileinput"
+              class="cp_fileinput"
+              accept="image/jpeg,image/png,application/pdf"
+            />
+            <label for="fileinput" id="file_pick_label" class="cp_file">
+              撮影 / ファイルを選択
+            </label>
+
+            <div id="file_preview_row" class="file-preview-row" hidden>
+              <button
+                type="button"
+                id="thumb_btn"
+                class="thumb-btn"
+                title="画像を拡大"
+              >
+                <img
+                  id="imageDisplay"
+                  src="assets/blank.png"
+                  alt="Image Preview"
+                />
+              </button>
+              <div class="file-meta">
+                <div id="filename" class="file-name"></div>
+                <div id="filemeta" class="file-sub"></div>
+              </div>
+              <button
+                type="button"
+                id="remove_file_btn"
+                class="icon-close-btn"
+                title="画像を削除"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div id="ocr_banner" class="ocr_banner" hidden>
+              <div id="ocr_status" class="ocr_status"></div>
+              <button
+                type="button"
+                id="reocr_btn"
+                class="reocr-btn"
+                hidden
+              >
+                再読み取り
+              </button>
+            </div>
+          </section>
+
+          <!-- ② 支払情報 -->
+          <section class="card">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="step-badge">2</span>
+                <h2 class="card-title">支払情報</h2>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="memo" class="field-label">支払先の備考</label>
+              <input
+                type="text"
+                name="memo"
+                id="memo"
+                placeholder="例：スーパーマーケット"
+                class="cp_input"
+              />
+            </div>
+
+            <div id="cats" class="cp_cats">
+              <button type="button" class="cp_cat" data-cat="会議費">会議費</button>
+              <button type="button" class="cp_cat" data-cat="交際費">交際費</button>
+              <button type="button" class="cp_cat" data-cat="雑費">雑費</button>
+              <button type="button" class="cp_cat" data-cat="旅費">旅費</button>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="date" class="field-label">日付</label>
+                <label class="cp_date_wrap">
+                  <input
+                    type="date"
+                    name="date"
+                    id="date"
+                    class="cp_input is-empty"
+                    autocomplete="off"
+                  />
+                  <span class="cp_date_placeholder">年/月/日</span>
+                </label>
+              </div>
+              <div class="field">
+                <label for="price" class="field-label">金額（税込）</label>
+                <div class="price-wrap">
+                  <span class="price-prefix">¥</span>
+                  <input
+                    type="number"
+                    name="price"
+                    id="price"
+                    class="cp_input"
+                    min="1"
+                    max="99999"
+                    placeholder="1234"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 結果・ヒント欄（常時表示・ナンバリングなし） -->
+          <div id="result_table" class="result-table is-empty"></div>
+
           <input type="hidden" name="fileuri" id="fileuri" />
           <input type="hidden" name="filetype" id="filetype" />
-          <img
-            id="imageDisplay"
-            src="assets/blank.png"
-            alt="Image Preview"
-            width="100%"
-          />
         </form>
-      </div>
-    </main>
+      </main>
+
+      <footer class="app-footer">
+        <button
+          type="submit"
+          form="receipt_form"
+          id="upload_button"
+          class="cp_button"
+        >
+          アップロードする
+        </button>
+      </footer>
+    </div>
+
+    <div id="preview_modal" class="preview-modal" hidden>
+      <img id="preview_modal_img" src="assets/blank.png" alt="拡大プレビュー" />
+    </div>
   </body>
 </html>
