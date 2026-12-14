@@ -81,6 +81,18 @@
         overflow: hidden;
         background-color: var(--bg);
       }
+      @media (max-width: 670px) {
+        html,
+        body {
+          height: 100%;
+          overflow: hidden;
+        }
+        .app-shell {
+          position: fixed;
+          inset: 0;
+          height: auto;
+        }
+      }
       @media (min-width: 671px) {
         body {
           padding: 20px 0;
