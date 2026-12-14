@@ -315,25 +315,6 @@
         color: var(--text-sub);
         margin-top: 2px;
       }
-      .icon-close-btn {
-        width: 30px;
-        height: 30px;
-        border: none;
-        border-radius: 50%;
-        background: transparent;
-        color: var(--text-sub);
-        font-size: 16px;
-        line-height: 1;
-        cursor: pointer;
-        flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .icon-close-btn:hover {
-        background-color: rgba(0, 0, 0, 0.06);
-        color: var(--text);
-      }
 
       /* OCRステータスバー */
       .ocr_banner {
@@ -733,9 +714,8 @@
           drawer.hidden = !drawer.hidden;
         });
 
-        //クリア・画像削除ボタン
+        //クリアボタン
         $id("clear_btn").addEventListener("click", initForm);
-        $id("remove_file_btn").addEventListener("click", initForm);
 
         //再読み取りボタン
         $id("reocr_btn").addEventListener("click", function () {
@@ -1227,7 +1207,6 @@
         $id("fileinput").disabled = lock;
         $id("file_pick_label").classList.toggle("is-disabled", lock);
         $id("clear_btn").disabled = lock;
-        $id("remove_file_btn").disabled = lock;
         $id("reocr_btn").disabled = lock;
         $id("upload_button").disabled = lock;
       }
@@ -1304,14 +1283,6 @@
                 <div id="filename" class="file-name"></div>
                 <div id="filemeta" class="file-sub"></div>
               </div>
-              <button
-                type="button"
-                id="remove_file_btn"
-                class="icon-close-btn"
-                title="画像を削除"
-              >
-                ✕
-              </button>
             </div>
 
             <div id="ocr_banner" class="ocr_banner" hidden>
