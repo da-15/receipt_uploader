@@ -73,11 +73,12 @@
 
       /* アプリシェル */
       .app-shell {
-        min-height: 100dvh;
+        height: 100dvh;
         max-width: 520px;
         margin: 0 auto;
         display: flex;
         flex-direction: column;
+        overflow: hidden;
         background-color: var(--bg);
       }
       @media (min-width: 671px) {
@@ -85,18 +86,17 @@
           padding: 20px 0;
         }
         .app-shell {
-          min-height: auto;
+          height: auto;
+          max-height: calc(100dvh - 40px);
           border-radius: 20px;
           box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
-          overflow: hidden;
           border: 1px solid var(--border);
         }
       }
 
       /* ヘッダー */
       .app-header {
-        position: sticky;
-        top: 0;
+        flex-shrink: 0;
         z-index: 10;
         background-color: var(--card-bg);
         border-bottom: 1px solid var(--border);
@@ -191,6 +191,7 @@
 
       /* 請求書の取得先ドロワー */
       .cp_bills {
+        flex-shrink: 0;
         background-color: var(--accent-soft);
         border-bottom: 1px solid var(--border);
         padding: 10px 16px;
@@ -212,6 +213,10 @@
       /* メインフォーム */
       main {
         flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
         padding: 14px;
       }
       form {
@@ -483,10 +488,22 @@
       }
 
       /* 用途ボタン（会議費・交際費・雑費・旅費：アイコンなし） */
+      .cats-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
       .cp_cats {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 6px;
+      }
+      .cats-note {
+        margin: 0;
+        font-size: 12px;
+        color: var(--text-sub);
+        text-align: left;
+        line-height: 1.4;
       }
       .cp_cat {
         min-width: 0;
@@ -581,8 +598,7 @@
 
       /* 下部固定アクションバー */
       .app-footer {
-        position: sticky;
-        bottom: 0;
+        flex-shrink: 0;
         background-color: var(--card-bg);
         border-top: 1px solid var(--border);
         padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
@@ -1356,11 +1372,16 @@
               />
             </div>
 
-            <div id="cats" class="cp_cats">
-              <button type="button" class="cp_cat" data-cat="会議費">会議費</button>
-              <button type="button" class="cp_cat" data-cat="交際費">交際費</button>
-              <button type="button" class="cp_cat" data-cat="雑費">雑費</button>
-              <button type="button" class="cp_cat" data-cat="旅費">旅費</button>
+            <div id="cats" class="cats-wrap">
+              <div class="cp_cats">
+                <button type="button" class="cp_cat" data-cat="会議費">会議費</button>
+                <button type="button" class="cp_cat" data-cat="交際費">交際費</button>
+                <button type="button" class="cp_cat" data-cat="雑費">雑費</button>
+                <button type="button" class="cp_cat" data-cat="旅費">旅費</button>
+              </div>
+              <p class="cats-note">
+                ※ 未選択は「消耗品」になります（該当なしは後で個別設定可）
+              </p>
             </div>
 
             <div class="field-grid">
