@@ -131,6 +131,37 @@
       .link-btn:hover {
         text-decoration: underline;
       }
+      .help-icon-btn {
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background-color: var(--bg);
+        color: var(--text-sub);
+        font-size: 14px;
+        font-weight: 700;
+        font-family: var(--font);
+        line-height: 1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition:
+          background-color 0.15s,
+          border-color 0.15s,
+          color 0.15s;
+      }
+      .help-icon-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .help-icon-btn.is-active {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
       .pass-wrap {
         display: flex;
         align-items: center;
@@ -712,6 +743,7 @@
         $id("bills_toggle_btn").addEventListener("click", function () {
           const drawer = $id("bills_drawer");
           drawer.hidden = !drawer.hidden;
+          this.classList.toggle("is-active", !drawer.hidden);
         });
 
         //クリアボタン
@@ -1217,8 +1249,14 @@
       <header class="app-header">
         <h1 class="app-title">レシート登録</h1>
         <div class="header-actions">
-          <button type="button" id="bills_toggle_btn" class="link-btn">
-            請求書
+          <button
+            type="button"
+            id="bills_toggle_btn"
+            class="help-icon-btn"
+            title="請求書の取得先"
+            aria-label="請求書の取得先"
+          >
+            ?
           </button>
           <label class="pass-wrap">
             <span>pass:</span>
