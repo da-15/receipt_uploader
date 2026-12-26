@@ -592,6 +592,14 @@
         font-weight: 700;
       }
 
+      /* 下部固定アクションバー */
+      .app-footer {
+        flex-shrink: 0;
+        background-color: var(--card-bg);
+        border-top: 1px solid var(--border);
+        padding: 10px 14px calc(18px + env(safe-area-inset-bottom));
+      }
+
       /* 処理中スピナー */
       .spinner {
         margin: 8px auto 0;
@@ -608,13 +616,6 @@
         }
       }
 
-      /* 下部固定アクションバー */
-      .app-footer {
-        flex-shrink: 0;
-        background-color: var(--card-bg);
-        border-top: 1px solid var(--border);
-        padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
-      }
       .cp_button {
         display: block;
         width: 100%;
